@@ -27,3 +27,19 @@ create table categories(
 	remark text not null
 )default charset=utf8;
 ```
+   - ຈົ່ງສ້າງ folder ຊື່ stock ຫຼັງຈາກນັ່ນໃຫ້ສ້າງຟາຍຊື່ວ່າ connect.php ເພື່ອເຊື່ອມໂຍງກັບຖານຂໍ້ມູນ db_stock1
+```PHP
+  <?php 
+$_SERVER = "localhost";
+$usesr = "root";
+$password = "";
+$db_name = "db_stock1";
+$conn = mysqli_connect($_SERVER, $usesr, $password, $db_name);
+mysqli_set_charset($conn,"utf8");
+if($conn){
+    echo "ເຊື່ອມໂຍງສຳເລັດ";
+}else{
+    echo "ເຊື່ອມໂຍງບໍ່ສຳເລັດ";
+}
+?>
+```
