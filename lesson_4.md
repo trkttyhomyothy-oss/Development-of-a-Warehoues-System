@@ -30,6 +30,7 @@ create table categories(
    - ຈົ່ງສ້າງ folder ຊື່ stock ຫຼັງຈາກນັ່ນໃຫ້ສ້າງຟາຍຊື່ວ່າ connect.php ເພື່ອເຊື່ອມໂຍງກັບຖານຂໍ້ມູນ db_stock1
 ```PHP
   <?php 
+connect.php
 $_SERVER = "localhost";
 $usesr = "root";
 $password = "";
@@ -38,3 +39,5 @@ $conn = mysqli_connect($_SERVER, $usesr, $password, $db_name);
 mysqli_set_charset($conn,"utf8");
 ?>
 ```
+*- ຈົ່ງສ້າງຟອມ (form categories) ເພື່ອໃຊ້ໃນການປ້ອນຂໍ້ມູນ ໃຫ້ນຳໃຊ້ bootstrap  ເພື່ອໄຫ້ແບບຟອມຮອງຮັບທຸກ ອຸປະກອນ ແລະ ໃຫ້ ນຳໃຊ້ jquery ເພື່ອສົ່ງຂໍ້ມູນໄປຫາຟາຍທີ່ຮັບ*
+
