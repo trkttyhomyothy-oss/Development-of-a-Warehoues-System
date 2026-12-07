@@ -116,7 +116,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                             </div>
                             <div class="form-group">
                                 <label for="qty">ຈຳນວນ</label>
-                                <input type="number" id="qty" name="qty" class="form-control" placeholder="ປ້ອນຈຳນວນ">
+                                <input type="text" id="qty" name="qty" class="form-control" placeholder="ປ້ອນຈຳນວນ">
                             </div>
                             <div class="form-group">
                                 <label for="bprice">ລາຄາຊື້</label>
