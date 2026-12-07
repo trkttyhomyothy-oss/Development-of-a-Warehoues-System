@@ -1,7 +1,7 @@
 
 <?php
 
-include('./connect.php');
+include('connect.php');
 /** @var mysqli $conn*/
 $cate_name = $_GET['cate_name'];
 $remark = $_GET['remark'];

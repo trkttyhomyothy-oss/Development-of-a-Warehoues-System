@@ -37,11 +37,13 @@
        
     }
     BODY{
-         BACKGROUND-COLOR: #075df1;
+   background-color: darkcyan;
     }
     </Style>
 <body>
-    <?php include('./connect.php');
+    
+    <?php include('connect.php');
+    /** @var mysqli $conn*/
     $sql = mysqli_query($conn, "select * from categories ");
     ?>
     <div class="container-fluid">
