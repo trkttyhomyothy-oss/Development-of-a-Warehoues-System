@@ -10,4 +10,12 @@ if($delete){
     </script>
     ";
 }
+else{
+    echo "
+    <script>
+    alert('ລົບຂໍ້ມູນບໍ່ສຳເລັດ');
+    location='select_categories.php';
+    </script>
+    ";
+}
 ?>
