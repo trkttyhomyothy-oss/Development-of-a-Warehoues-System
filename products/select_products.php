@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <script>
+        $(document).ready(function () {
+            $(".delete").click(function (e) {
+                e.preventDefault();
+                const href = $(this).attr("href");
+                swal.fire({
+                    title: "ທ່ານຕ້ອງການລົບຂໍ້ມູນນີ້ແທ້ ຫຼື ບໍ່?",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "ລົບ",
+                    cancelButtonText: "ຍົກເລີກ",
+                }).then((result) => {
+                    if (result.value) {
+                        document.location.href = href;
+                    }
+                });
+            });
+        });
+    </script>
+    <title>ລາຍການສິນຄ້າ</title>
+</head>
+<style>
+    * {
+        justify-content: center;
+        text-align: center;
+    }
+
+    body {
+        background-color: darkcyan;
+    }
+</style>
+
+<body>
+<?php
+ include('connect.php');
+    /** @var mysqli $conn */
+    $sql = mysqli_query($conn, "select p.*, c.cate_name
+        from products p
+        left join categories c on p.cate_id = c.cate_id
+        order by p.prod_id");
+    ?>
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card-header bg-success text-light text-center">
+                <h2>ລາຍການສິນຄ້າ</h2>
+            </div>
+
+            <div class="p-2">
+                <a href="form_products.php" class="btn btn-primary btn-sm">
+                    <i class="fa-solid fa-plus"></i> ເພີ່ມສິນຄ້າ
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover table-striped table-bordered table-sm">
+                    <tr>
+                        <th class="bg-success text-light">ລຳດັບ</th>
+                        <th class="bg-success text-light">ລະຫັດສິນຄ້າ</th>
+                        <th class="bg-success text-light">ປະເພດສິນຄ້າ</th>
+                        <th class="bg-success text-light">ຊື່ສິນຄ້າ</th>
+                        <th class="bg-success text-light">ຈຳນວນ</th>
+                        <th class="bg-success text-light">ລາຄາຊື້</th>
+                        <th class="bg-success text-light">ລາຄາຂາຍ</th>
+                        <th class="bg-success text-light">ໝາຍເຫດ</th>
+                        <th class="bg-warning text-light">ແກ້ໄຂ</th>
+                        <th class="bg-danger text-light">ລົບ</th>
+                    </tr>
+                    <?php
+                    $a = 1;
+                    while ($data = mysqli_fetch_array($sql)) {
+                    ?>
+                        <tr>
+                            <td><?php echo $a; ?></td>
+                            <td><?php echo htmlspecialchars($data['prod_id']); ?></td>
+                            <td><?php echo htmlspecialchars($data['cate_name']); ?></td>
+                            <td><?php echo htmlspecialchars($data['pro_name']); ?></td>
+                            <td><?php echo number_format($data['qty']); ?></td>
+                            <td><?php echo number_format($data['bprice'], 2); ?></td>
+                            <td><?php echo number_format($data['sprice'], 2); ?></td>
+                            <td><?php echo htmlspecialchars($data['remard']); ?></td>
+                            <td><a href="update_products.php?prod_id=<?php echo urlencode($data['prod_id']); ?>" class="btn btn-warning btn-sm">ແກ້ໄຂ</a></td>
+                            <td><a href="delete_products.php?prod_id=<?php echo urlencode($data['prod_id']); ?>" class="btn btn-danger btn-sm delete">ລົບ</a></td>
+                        </tr>
+                    <?php $a++;
+                    } ?>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
