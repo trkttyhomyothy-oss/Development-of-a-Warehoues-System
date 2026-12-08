@@ -62,7 +62,7 @@
                     <i class="fa-solid fa-plus"></i> ເພີ່ມສິນຄ້າ
                 </a>
             </div>
-
+            <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-hover table-striped table-bordered table-sm">
                     <tr>
@@ -96,6 +96,7 @@
                     <?php $a++;
                     } ?>
                 </table>
+                </div>
             </div>
         </div>
     </div>

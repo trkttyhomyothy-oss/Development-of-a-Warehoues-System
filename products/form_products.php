@@ -20,69 +20,117 @@ while ($row = mysqli_fetch_assoc($result)) {
     <script src="https://code.jquery.com/jquery-4.1.0.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <title>Document</title>
-<script>
-  $(document).ready(function () {
+    <script>
+        $(document).ready(function() {
 
-    // ເຄື່ອງສະແກນບາໂຄ້ດສົ່ງ Enter -> ໂດດໄປຊ່ອງຕໍ່ໄປ
-    $("#prod_id").keydown(function (e) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        $("#cate_id").focus();
-      }
-    });
+            // ເຄື່ອງສະແກນບາໂຄ້ດສົ່ງ Enter -> ໂດດໄປຊ່ອງຕໍ່ໄປ
+            $("#prod_id").keydown(function(e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    $("#cate_id").focus();
+                }
+            });
 
-    // ປຸ່ມບັນທຶກ
-    $("#sand").click(function (e) {
-      e.preventDefault();
-      var prod_id  = $("#prod_id").val().trim();
-      var cate_id  = $("#cate_id").val();
-      var pro_name = $("#pro_name").val().trim();
-      var qty      = $("#qty").val();
-      var bprice   = $("#bprice").val();
-      var sprice   = $("#sprice").val();
-      var remard   = $("#remard").val();
+            // ປຸ່ມບັນທຶກ
+            $("#sand").click(function(e) {
+                e.preventDefault();
+                var prod_id = $("#prod_id").val().trim();
+                var cate_id = $("#cate_id").val();
+                var pro_name = $("#pro_name").val().trim();
+                var qty = $("#qty").val();
+                var bprice = $("#bprice").val();
+                var sprice = $("#sprice").val();
+                var remard = $("#remard").val();
 
-      if (prod_id == "" || cate_id == "" || pro_name == "") {
-        Swal.fire({
-          icon: 'error',
-          title: 'ບໍ່ສາມາດບັນທຶກໄດ້',
-          text: 'ກະລຸນາປ້ອນລະຫັດ, ກຸ່ມ ແລະ ຊື່ສິນຄ້າ',
-          confirmButtonText: 'ຕົກລົງ',
-          width: 300
+                if (prod_id == "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກໄດ້',
+                        text: 'ກະລຸນາປ້ອນລະຫັດ ບຮາໂຄ້ດສິນຄ້າ',
+                        confirmButtonText: 'ຕົກລົງ',
+                        width: 300
+                    });
+                } else if (cate_id == "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກໄດ້',
+                        text: 'ກະລຸນາປ້ອນກຸ່ມປະເພດສິນຄ້າ',
+                        confirmButtonText: 'ຕົກລົງ',
+                        width: 300
+                    });
+                } else if (pro_name == "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກໄດ້',
+                        text: 'ກະລຸນາປ້ອນຊື່ສິນຄ້າ',
+                        confirmButtonText: 'ຕົກລົງ',
+                        width: 300
+                    });
+                } else if (qty == "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກໄດ້',
+                        text: 'ກະລຸນາປ້ອນຈຳນວນ',
+                        confirmButtonText: 'ຕົກລົງ',
+                        width: 300
+                    });
+                } else if (bprice == "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກໄດ້',
+                        text: 'ກະລຸນາປ້ອນລາຄາຊື້',
+                        confirmButtonText: 'ຕົກລົງ',
+                        width: 300
+                    });
+                } else if (sprice == "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກໄດ້',
+                        text: 'ກະລຸນາປ້ອນລາຄາຂາຍ',
+                        confirmButtonText: 'ຕົກລົງ',
+                        width: 300
+                    });
+                } else if (remard == "") {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກໄດ້',
+                        text: 'ກະລຸນາປ້ອນໝາຍເຫດ',
+                        confirmButtonText: 'ຕົກລົງ',
+                        width: 300
+                    });
+                } else {
+                    $.get("insert_products.php", {
+                            prod_id: prod_id, 
+                            cate_id: cate_id,
+                            pro_name: pro_name,
+                            qty: qty,
+                            bprice: bprice,
+                            sprice: sprice,
+                            remard: remard
+                        },
+                        function(output) {
+                            $(".show").html(output);
+                        }
+                    );
+                }
+            });
+
+            // ປຸ່ມລ້າງຂໍ້ມູນ
+            $(".reset").click(function() {
+                $("#prod_id").val("");
+                $("#cate_id").val("");
+                $("#pro_name").val("");
+                $("#qty").val("0");
+                $("#bprice").val("0");
+                $("#sprice").val("0");
+                $("#remard").val("");
+                $(".show").html("");
+                $("#prod_id").focus();
+            });
+
         });
-      } else {
-        $.get("insert_products.php", {
-            prod_id: prod_id,
-            cate_id: cate_id,
-            pro_name: pro_name,
-            qty: qty,
-            bprice: bprice,
-            sprice: sprice,
-            remard: remard
-          },
-          function (output) {
-            $(".show").html(output);
-          }
-        );
-      }
-    });
-
-    // ປຸ່ມລ້າງຂໍ້ມູນ
-    $(".reset").click(function () {
-      $("#prod_id").val("");
-      $("#cate_id").val("");
-      $("#pro_name").val("");
-      $("#qty").val("0");
-      $("#bprice").val("0");
-      $("#sprice").val("0");
-      $("#remard").val("");
-      $(".show").html("");
-      $("#prod_id").focus();
-    });
-
-  });
-  </script>
-  </head>
+    </script>
+</head>
 
 <body>
     <div class="container-fluid mt-5">
@@ -95,6 +143,11 @@ while ($row = mysqli_fetch_assoc($result)) {
                     </div>
                     <div class="card-body">
                         <form>
+                            <div class="form-group">
+                                <label for="prod_id" class="form-label">ລະຫັດສິນຄ້າ / ບາໂຄ້ດ</label>
+                                <input type="text" class="form-control" id="prod_id" name="prod_id"
+                                    maxlength="50" placeholder="ສະແກນບາໂຄ້ດ ຫຼື ພິມລະຫັດ" required autofocus>
+                            </div>
                             <div class="form-group ">
                                 <label for="cate_id" class="form-label">ປະເພດກຸ່ມສິນຄ້າ</label>
                                 <select class="form-select" id="cate_id" name="cate_id" required>
@@ -105,11 +158,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                                         </option>
                                     <?php endforeach; ?>
                                 </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="prod_id" class="form-label">ລະຫັດສິນຄ້າ / ບາໂຄ້ດ</label>
-                                <input type="text" class="form-control" id="prod_id" name="prod_id"
-                                    maxlength="50" placeholder="ສະແກນບາໂຄ້ດ ຫຼື ພິມລະຫັດ" required autofocus>
                             </div>
                             <div class="form-group">
                                 <label for="pro_name">ຊື່ສິນຄ້າ</label>
