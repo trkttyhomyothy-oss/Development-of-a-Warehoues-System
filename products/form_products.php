@@ -95,7 +95,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                     <div class="card-body">
                         <form>
                             <div class="form-group ">
-                                <label for="cate_id" class="form-label">ກຸ່ມສິນຄ້າ</label>
+                                <label for="cate_id" class="form-label">ປະເພດກຸ່ມສິນຄ້າ</label>
                                 <select class="form-select" id="cate_id" name="cate_id" required>
                                     <option value="">-- ເລືອກກຸ່ມສິນຄ້າ --</option>
                                     <?php foreach ($categories as $c): ?>
