@@ -81,7 +81,8 @@ while ($row = mysqli_fetch_assoc($result)) {
     });
 
   });
-  </script></head>
+  </script>
+  </head>
 
 <body>
     <div class="container-fluid mt-5">

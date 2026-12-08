@@ -10,11 +10,47 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <title>Document</title>
+ 
 </head>
+   <script>
+    $(document).ready(function () {
+    $("#sand").click(function (e) {
+      e.preventDefault();
+      var prod_id  = $("#prod_id").val().trim();
+      var cate_id  = $("#cate_id").val();
+      var prod_name = $("#prod_name").val().trim();
+      var qty      = $("#qty").val();
+      var bprice   = $("#bprice").val();
+      var sprice   = $("#sprice").val();
+      var remard   = $("#remard").val();
 
+      if (prod_id == "" || cate_id == "" || prod_name == "") {
+        Swal.fire({
+          icon: 'error',
+          title: 'ບໍ່ສາມາດບັນທຶກໄດ້',
+          text: 'ກະລຸນາປ້ອນລະຫັດ, ກຸ່ມ ແລະ ຊື່ສິນຄ້າ',
+          confirmButtonText: 'ຕົກລົງ',
+          width: 300
+        });
+      } else {
+        $.get("insert_products.php", {
+            prod_id: prod_id,
+            cate_id: cate_id,
+            pro_name: prod_name,
+            qty: qty,
+            bprice: bprice,
+            sprice: sprice,
+            remard: remard
+          },
+          function (output) {
+            $(".show").html(output);
+          }
+        );
+      }
+    });
+});
+    </script>
 <body>
-
-</body>
 <div class="container-fluid mt-3">
     <div class="row">
         <div class="col-md-3"></div>
@@ -66,12 +102,27 @@
                                     <label for="sprice">ລາຄາຂາຍ</label>
                                     <input type="number" name="sprice" id="sprice" class="form-control" placeholder="ລາຄາສິນຄ້າ">
                             </div>
+                                <div class="form-group mb-3">
+                                    <label for="remard">ໝາຍເຫດ</label>
+                                    <textarea name="remard" id="remard" class="form-control" placeholder="ໝາຍເຫດ"></textarea>
+                                </div>
                         </div>
+                        <div class="text-center">
+                                <button type="button" class="btn btn-outline-primary" id="sand">
+                                    <i class="fas fa-save"></i> ບັນທຶກ
+                                </button>
+                                <button type="button" class="btn btn-outline-danger reset">
+                                    <i class="fas fa-redo"></i> ລ້າງຂໍ້ມູນ
+                                </button>
+                            </div>
+                            <div class="card-footer">
+                                <div class="show"></div>
+                            </div>
                     </form>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
+</body>
 </html>
