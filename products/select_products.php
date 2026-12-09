@@ -46,10 +46,7 @@
 <?php
  include('connect.php');
     /** @var mysqli $conn */
-    $sql = mysqli_query($conn, "select p.*, c.cate_name
-        from products p
-        left join categories c on p.cate_id = c.cate_id
-        order by p.prod_id");
+    $sql = mysqli_query($conn, "select a.cate_name, b.prod_id, b.pro_name, b.qty, b.bprice, b.sprice, b.remard from categories a ,products as b where a.cate_id = b.cate_id");
     ?>
     <div class="container-fluid">
         <div class="card">

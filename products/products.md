@@ -8,6 +8,9 @@
    sprice ລາຄາຂາຍ
    remard ໝາຍເຫດ
 
+
++ ຈົ່ງສ້າງຕາຕະລາງ Products ຈະເຊື່ອມກັບຕາຕະລາງ categories ພ້ອມຟີວ cate_id ເພື່ອໃຫ້ຮູ້ວ່າ ສິນຄ້າແຕ່ລະຢ່າງທີ່ເຮົາບັນທຶກນັ້ນແມ່ນນອນຢູ່ໃນສິນຄ້າປະເພດໃດ?
++ ```sql
     CREATE TABLE products (
     prod_id VARCHAR(50) PRIMARY KEY,
     cate_id INT NOT NULL,
@@ -18,11 +21,11 @@
     remard TEXT,
     FOREIGN KEY (cate_id) REFERENCES categories(cate_id)
 )DEFAULT CHARSET=utf8;
-
-+ ຈົ່ງສ້າງຕາຕະລາງ Products ຈະເຊື່ອມກັບຕາຕະລາງ categories ພ້ອມຟີວ cate_id ເພື່ອໃຫ້ຮູ້ວ່າ ສິນຄ້າແຕ່ລະຢ່າງທີ່ເຮົາບັນທຶກນັ້ນແມ່ນນອນຢູ່ໃນສິນຄ້າປະເພດໃດ?
+```
 + ຈົ່ງສ້າງ file (form_products.php) ເພື່ອປ້ອນຂໍ້ມູນໃຫ້ນຳໃຊ້ bootstrap ເພື່ອໃຫ້ຮອງຮັບທຸກໆອຸປະກອນ ແລະ ນຳໃຊ້ jquery ເພື່ອສ່ົ່ງຂໍ້ມູນໄປຫາຟາຍຮັບ
+
 ```php
-  <?php
+<?php
 include('connect.php');
 /** @var mysqli $conn*/
 
@@ -120,6 +123,11 @@ while ($row = mysqli_fetch_assoc($result)) {
                     </div>
                     <div class="card-body">
                         <form>
+                            <div class="form-group">
+                                <label for="prod_id" class="form-label">ລະຫັດສິນຄ້າ / ບາໂຄ້ດ</label>
+                                <input type="text" class="form-control" id="prod_id" name="prod_id"
+                                    maxlength="50" placeholder="ສະແກນບາໂຄ້ດ ຫຼື ພິມລະຫັດ" required autofocus>
+                            </div>
                             <div class="form-group ">
                                 <label for="cate_id" class="form-label">ກຸ່ມສິນຄ້າ</label>
                                 <select class="form-select" id="cate_id" name="cate_id" required>
@@ -130,11 +138,6 @@ while ($row = mysqli_fetch_assoc($result)) {
                                         </option>
                                     <?php endforeach; ?>
                                 </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="prod_id" class="form-label">ລະຫັດສິນຄ້າ / ບາໂຄ້ດ</label>
-                                <input type="text" class="form-control" id="prod_id" name="prod_id"
-                                    maxlength="50" placeholder="ສະແກນບາໂຄ້ດ ຫຼື ພິມລະຫັດ" required autofocus>
                             </div>
                             <div class="form-group">
                                 <label for="pro_name">ຊື່ສິນຄ້າ</label>
@@ -178,3 +181,58 @@ while ($row = mysqli_fetch_assoc($result)) {
 
 </html>
 ```
++ ຈົ່ງສ້າງຟາຍຮັບ (insert_products.php)ເພື່ອປ້ອນຂໍ້ມູນຈາກຟອມ ຫຼັງຈາກນັ້ນບັນທຶກາຂໍ້ມູນເຂົ້າໄປໃນຕາຕະລາງ products
+```php
+  <?php
+include('connect.php');
+/** @var mysqli $conn */
+
+// ຮັບຄ່າ (ໃຊ້ mysqli_real_escape_string ປ້ອງກັນ SQL Injection)
+$prod_id  = mysqli_real_escape_string($conn, $_GET['prod_id']);
+$cate_id  = mysqli_real_escape_string($conn, $_GET['cate_id']);
+$pro_name = mysqli_real_escape_string($conn, $_GET['pro_name']);
+$qty      = mysqli_real_escape_string($conn, $_GET['qty']);
+$bprice   = mysqli_real_escape_string($conn, $_GET['bprice']);
+$sprice   = mysqli_real_escape_string($conn, $_GET['sprice']);
+$remard  = mysqli_real_escape_string($conn, $_GET['remard']);
+
+// ກວດລະຫັດສິນຄ້າຊ້ຳ
+$select = mysqli_query($conn, "select * from products where prod_id = '$prod_id'");
+$check  = mysqli_num_rows($select);
+
+if ($check <> 0) {
+    echo "
+    <script>
+        swal.fire({
+            icon : 'error',
+            text : 'ລະຫັດສິນຄ້ານີ້ມີແລ້ວ'
+        });
+    </script>
+    ";
+} else {
+    $insert = mysqli_query($conn, "insert into products set
+        prod_id  = '$prod_id',
+        cate_id  = '$cate_id',
+        pro_name = '$pro_name',
+        qty      = '$qty',
+        bprice   = '$bprice',
+        sprice   = '$sprice',
+        remard   = '$remard'");
+
+    if ($insert) {
+        echo "
+        <script>
+            swal.fire({
+                icon : 'success',
+                text : 'ບັນທຶກສຳເລັດ'
+            });
+            $('.reset').click();
+        </script>
+        ";
+    } else {
+        echo "ບັນທຶກລົ້ມເຫຼວ";
+    }
+}
+```
++ ຈົ່ງສ້າງຟາຍລາບງານ (select_products.php)ເພື່ອດຶງຂໍ້ມູນຈາກຕາຕະລາງ products ໃນຖານຂໍ້ມູນອອກມາສະແດງຜົນໃນໜ້າ Web application ພ້ອມທັງສາມາດ ແກ້ໃຂ ແລະ ລົບຂໍ້ມູນໃດ້
+
