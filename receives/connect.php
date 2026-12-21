@@ -9,3 +9,4 @@ if (!$conn) {
     echo ("ເຊື່ອມຕໍ່ຖານຂໍ້ມູນໄດ້: " . mysqli_connect_error());
 }
 mysqli_set_charset($conn, "utf8");
+?>

@@ -11,40 +11,27 @@ $bprice   = mysqli_real_escape_string($conn, $_GET['bprice']);
 $sprice   = mysqli_real_escape_string($conn, $_GET['sprice']);
 $remard   = mysqli_real_escape_string($conn, $_GET['remard']);
 
-// ກວດລະຫັດສິນຄ້າຊ້ຳ
-$select = mysqli_query($conn, "select * from products where prod_id = '$prod_id'");
-$check  = mysqli_num_rows($select);
-
-if ($check <> 0) {
-    echo "
-    <script>
-        swal.fire({
-            icon : 'error',
-            text : 'ລະຫັດສິນຄ້ານີ້ມີແລ້ວ'
-        });
-    </script>
-    ";
-} else {
-    $insert = mysqli_query($conn, "insert into products set
-        prod_id  = '$prod_id',
+    $insert= mysqli_query($conn, "UPDATE products set 
         cate_id  = '$cate_id',
         pro_name = '$pro_name',
         qty      = '$qty',
         bprice   = '$bprice',
         sprice   = '$sprice',
-        remard   = '$remard'");
-
+        remard   = '$remard'
+        where prod_id ='$prod_id' "); 
     if ($insert) {
         echo "
         <script>
             swal.fire({
                 icon : 'success',
                 text : 'ບັນທຶກສຳເລັດ'
-            });
-            $('.reset').click();
+            }).then(function(r){
+            if(r.isConfirmed){
+            location = 'select_products.php'
+            }
+        });
         </script>
         ";
     } else {
         echo "ບັນທຶກລົ້ມເຫຼວ";
     }
-}
