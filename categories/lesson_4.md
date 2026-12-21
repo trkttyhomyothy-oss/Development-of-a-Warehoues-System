@@ -68,7 +68,7 @@ mysqli_set_charset($conn,"utf8");
 
                     });
                 } else {
-                    $.post("insert_categories.php", {
+                    $.get("insert_categories.php", {
                             name: name,
                             remark: remark
                         },
