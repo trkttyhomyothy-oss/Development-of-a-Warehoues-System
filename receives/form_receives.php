@@ -40,8 +40,7 @@
                 });
             });
             $(function() {
-
-                $('#submit').click(function() {
+                $('.save').click(function() {
                     var prod_id = $("#prod_id").val();
                     var r_qty = $("#r_qty").val();
                     var r_bprice = $("#r_bprice").val();
@@ -69,7 +68,7 @@
                             r_amount: r_amount,
                             remark: remark,
                         }, function(output) {
-                            $('.a').html(output);
+                            $('.show').html(output);
                         });
                     }
                 });
@@ -91,39 +90,44 @@
                     <div class="card-body">
                         <form action="">
                             <div class="row">
+                                <div class="form-group">
+                                    <label for=""><b>ລະຫັດສິນຄ້າ</b></label>
+                                    <input type="text" class="form-control" placeholder="ປ້ອນລະຫັດ" id="prod_id">
+                                </div>
                                 <div class="col-md-6">
-                                    <div class="form-group">
-                                        <label for=""><b>ລະຫັດສິນຄ້າ</b></label>
-                                        <input type="text" class="form-control" placeholder="ປ້ອນລະຫັດ" id="prod_id">
-                                    </div>
-                                    <div class="form-group mt-3">
+                                    <div class="form-group ">
                                         <label for=""><b>ຊື່ສິນຄ້າ</b></label>
                                         <input type="text" class="form-control" placeholder="ປ້ອນຊື່ສິນຄ້າ" id="pro_name" readonly>
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="form-group ">
-                                        <label for=""><b>ຈຳນວນຮັບເຂົ້າ</b></label>
-                                        <input type="number" class="form-control" placeholder="ປ້ອນຈຳນວນນຳເຂົ້າ" id="r_qty">
-                                    </div>
-                                    <div class="form-group ">
-                                        <label for=""><b>ລາຄາຊື້</b></label>
-                                        <input type="number" class="form-control" placeholder="ປ້ອນຈຳນວນນຳເຂົ້າ" id="r_bprice" readonly>
-                                    </div>
-                                    <div class="form-group mt-3">
-                                        <label for=""><b>ເງິນລວມ</b></label>
-                                        <input type="text" class="form-control" placeholder="ປ້ອນລາຄານຳເຂົ້າ" id="r_amount" readonly>
-                                    </div>
+                                <div class="form-group ">
+                                    <label for=""><b>ຈຳນວນຮັບເຂົ້າ</b></label>
+                                    <input type="number" class="form-control" placeholder="ປ້ອນຈຳນວນນຳເຂົ້າ" id="r_qty">
                                 </div>
-                                <div class="form-group mt-3">
-                                    <label for=""><b>ໝາຍເຫດ</b></label>
-                                    <textarea name="remark" id="remark" class="form-control" placeholder="ໝາຍເຫດ"></textarea>
                                 </div>
+                                <div class="col-md-6">
+                                <div class="form-group ">
+                                    <label for=""><b>ລາຄາຊື້</b></label>
+                                    <input type="number" class="form-control" placeholder="ປ້ອນຈຳນວນນຳເຂົ້າ" id="r_bprice" readonly>
+                                </div>
+                                </div>
+                                <div class="col-md-6">
+                                <div class="form-group ">
+                                    <label for=""><b>ເງິນລວມ</b></label>
+                                    <input type="text" class="form-control" placeholder="ປ້ອນລາຄານຳເຂົ້າ" id="r_amount" readonly>
+                                </div>
+                                </div>
+                                    <div class="form-group">
+                                        <label for=""><b>ໝາຍເຫດ</b></label>
+                                        <textarea name="remark" id="remark" class="form-control" placeholder="ໝາຍເຫດ"></textarea>
+                                    </div>
+                                
                                 <div class="form-group text-center mt-3">
-                                    <button type="button" class="btn btn-outline-primary " id="submit">
+                                    <button type="button" class="btn btn-outline-primary save">
                                         <i class="fas fa-save"></i> ບັນທຶກ
                                     </button>
-                                    <button type="button" class="btn btn-outline-danger ">
+                                    <button type="reset" class="btn btn-outline-danger ">
                                         <i class="fas fa-sync-alt fa-spin"></i> ລ້າງຂໍ້ມູນ
                                     </button>
                                 </div>

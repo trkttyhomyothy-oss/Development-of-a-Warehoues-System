@@ -144,3 +144,33 @@ remark ໝາຍເຫດ
   - ຈົ່ງສ້າງຟອມ (form_receives.php)
   ເພື່ອໃຊ້ໃນການປ້ອນຂໍ້ມູນຈາກຟອມແລ້ວນຳໄປບັນທຶກລົງໃນຕາຕະລາງ receives ໂດຍມີເງື່ອນໃຂວ່າທຸກຄັ້ງທີ່ບັນທຶກເຂົ້າໄປນັ້ນຕ້ອງໄຫ້ຈຳນວນສິນຄ້າຢູ່ໃນ ຕາຕະລາງ products ເພີ່ມຂື້ນຕາມຈຳນວນທີ່ເຮົາເພິ່ມເຂົ້າໄປນັ້ນ,
   - ຫຼັງຈາກນັ້ນໃຫ້ສ້າງ form ລາຍງານຂໍ້ມູນຊື່ວ່າ (select_receives.php) ເພື່ອດືງຂໍ້ມູນຈາກຕາຕະລາງ receives ໃນຖານຂໍ້ມູນ ອອກມາສະແດງຜົນໃນໜ້າເວັບ web application ພ້ອມທັງສາມາດແກ້ໃຂ ແລະ ລົບຂໍ້ມູນໄດ້. 
+
++ຈົ່ງສ້າງຕາຕະລາງ ເພື່ອເກັບກຳຂໍ້ມູນຂາຍສິນຄ້າອອກຊື່ວ່າ:Order (ໃຫ້ຊັບພອດພາສາລາວ)
+o_id      
+bill_no 
+o_qty ຈຳນວນຂາຍ
+o_sprice ລາຄາຂາຍ
+o_amount ເງິນລວມ
+o_date ວັນທີຂາຍ
+o_time ເວລາຂາຍ
+bill_status ສະຖານະບິນ
+remark ໝາຍເຫດ
+create table orders(
+o_id int(34)auto_increment primary key,
+bill_no int(34) not null,
+prod_id varchar(34) not null, foreign key(prod_id) references products(prod_id),
+o_qty int(34) not null,
+o_sprice decimal(12,2) not null,
+o_amount decimal(12,2) not null,
+o_date date not null,
+o_time time not null,
+bill_status varchar(34) not null,
+remark varchar(100) not null
+)default charset=utf8;
+- ຕາຕະລາງ orders ຈະເຊື່ອມໂຍງກັບຕາຕະລາງ products ດ້ວຍ ຟິວ prod_id ເພື່ອໃຫ້ຮູ້ວ່າສິນຄ້າທີ່ຂາຍອອກນັ້ນມີຫຍັງແນ່?
+- ຈົ່ງສ້າງ ຟອມ form_order.php ທຸກຄັ້ງທີ່ບັນທຶກຕ້ອງອອກໃບບິນໃດ້
+- ຈົ່ງສ້າງ ຟາຍຮັບ insert_order.php ເພື່ອບັນທຶກຂໍ້ມູນ ໂດຍມີເງື່ອນໄຂດັ່ງນີ້
+ທຸກຄັ້ງທີ່ຂາຍສິນຄ້າອອກຕ້ອງໃຫ້ຈຳນວນສິນຄ້າທີ່ຢູ່ໃນຕາຕະລາງ products ນັ້ນຫຼຸດຈໍານວນຕາມທີ່ຂາຍອອກ
+- ຈົ່ງສ້າງຟາຍລາຍງານຂໍ້ມູນ (select_orders.php) ເພື່ອດັ່ງຂໍ້ມູນຈາກຕາຕະລາງ orders
+ໃນຖານຂໍ້ມູນເພື່ອເອົາມາສະແດງໃນໜ້າ web Application ແລ້ວໃຫ້ສາມາດຊອກຫາວັນທີຂາຍ ແລະ ວັນທີ່ຍຸດຂາຍຄືກັບ ຕາຕະລາງ receives.
+- 
