@@ -52,7 +52,7 @@ where r.prod_id=p.prod_id order by r.r_id desc");
                 </div>
                 <div class="col-md-4 mb-3">
                     ວັນທີສິ້ນສຸດ
-                    <input type="date" name="" id="date1" class="form-control">
+                    <input type="date" name="" id="date2" class="form-control">
                 </div>
                 <div class="col-md-4 ">
                     <button class="btn btn-success mt-4 search"><i class="fas fa-seach">ຄົ້ນຫາ</i></button>

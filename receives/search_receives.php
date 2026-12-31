@@ -9,7 +9,7 @@ where r.prod_id=p.prod_id and r_date between '$date1' and '$date2' order by r.r_
 $selelct = mysqli_query($conn, "select sum(r_amount)from receives where r_date between '$date1' and '$date2' ");
 $r_amount = mysqli_fetch_array($selelct);
 ?>
-<p>ລາຍງານຂໍ້ມູນການນຳເຂົ້າສິນຄ້າລະວ່າງວັນທີ<?=$date1?> ຫາ <?=$date2?> ລວມເປັນເງິນທັງໝົດ:  
+<p>ລາຍງານຂໍ້ມູນການນຳເຂົ້າສິນຄ້າລະວ່າງວັນທີ<?= $date1 ?> ຫາ <?= $date2 ?> ລວມເປັນເງິນທັງໝົດ:  
 <button class="btn btn-info"><?php echo number_format($r_amount['sum(r_amount)']); ?> ກີບ</button></p>
 <table class=" table table-bordered table-sm table-hover table-striped">
                                 <thead>
