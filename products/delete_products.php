@@ -1,7 +1,7 @@
 <?php
 /** @var mysqli $conn*/
 include("connect.php");
-$id = $_GET['prod_id'];
+$id = $_GET['prod_id']??"";
 $delete = mysqli_query($conn, "delete from products where prod_id='$id' ");
 if($delete){
     echo "

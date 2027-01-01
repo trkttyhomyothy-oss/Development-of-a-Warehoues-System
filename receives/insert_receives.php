@@ -11,6 +11,7 @@ $sql = mysqli_query($conn, "
 insert into receives(prod_id,r_qty,r_bprice,r_amount,r_date,
 r_time,remark)values ('$prod_id','$r_qty','$r_bprice','$r_amount',
 curdate(),curtime(),'$remark') ");
+
 if ($sql) {
     mysqli_query($conn, "update products set qty=qty+'$r_qty',bprice='$r_bprice' where 
     prod_id='$prod_id' ");
